@@ -1,98 +1,90 @@
-# Spotify Clone — Next.js + Supabase Music Player
+# Pulse
 
-[![Live demo](https://img.shields.io/badge/demo-live-22c55e)](https://khushal-narsaria.github.io/Spotify-Clone/)
+**A full-stack music streaming app: Next.js 14 App Router on the front, Supabase for auth, Postgres and file storage.**
+
+[![CI](https://github.com/Khushal-Narsaria/Spotify-Clone/actions/workflows/ci.yml/badge.svg)](https://github.com/Khushal-Narsaria/Spotify-Clone/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/demo-live-f59e0b)](https://khushal-narsaria.github.io/Spotify-Clone/)
 ![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-auth%20%7C%20db%20%7C%20storage-3ecf8e?logo=supabase&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-38bdf8?logo=tailwindcss&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ecf8e?logo=supabase&logoColor=white)
+![Playwright](https://img.shields.io/badge/tested_with-Playwright-2ead33?logo=playwright&logoColor=white)
 
 <!-- live-links -->
 > 🔗 **Live demo:** [khushal-narsaria.github.io/Spotify-Clone](https://khushal-narsaria.github.io/Spotify-Clone/)  
 > 👤 **Portfolio:** [khushal-narsaria.github.io](https://khushal-narsaria.github.io/)  
 <!-- live-links -->
 
-A Spotify-style music streaming app: browse and search songs, play them with a persistent bottom player (play/pause, next/previous, volume), like songs, and upload your own tracks to your library. Built with the Next.js App Router, Supabase (auth, Postgres, storage) and Zustand.
+![Pulse at 1280 px with a track playing](docs/screenshots/desktop.png)
 
-![Home with the player](docs/screenshots/home-player.png)
+<p>
+  <img src="docs/screenshots/mobile.png" width="240" alt="Pulse on a 375 px phone">
+  <img src="docs/screenshots/tablet.png" width="340" alt="Pulse on a 768 px tablet">
+</p>
 
-## Features
+## Highlights
 
-- **Authentication:** email/password and OAuth sign-in via Supabase Auth UI
-- **Library:** upload songs (MP3 + cover image) to Supabase Storage; your uploads appear in the sidebar
-- **Player:** global player bar (`use-sound`/Howler) with play/pause, previous/next through the current list, volume and mute
-- **Liked songs:** like/unlike from anywhere; a dedicated Liked Songs playlist page
-- **Search:** filter songs by title (debounced, shareable `?title=` URLs)
-- **Responsive UI:** Tailwind CSS, Radix UI dialogs and sliders, toast notifications
-
-| Search | Liked songs |
+| | |
 |---|---|
-| ![Search](docs/screenshots/search.png) | ![Liked songs](docs/screenshots/liked.png) |
+| Playback | A docked player bar (use-sound / Howler.js) with play, pause, skip back and forward, volume and mute. Starts from any song grid, search result, liked list or library entry. |
+| Your music | Upload an MP3 and a cover. Supabase Storage keeps the files and the track lists under *Your Library*. |
+| Likes | A heart on every track. Liked songs get their own page. |
+| Search | Title search, debounced, with the query in the URL so a result page can be bookmarked. |
+| Accounts | Supabase Auth UI: email/password or OAuth. Row-level security protects each user's likes and uploads. |
+| Any screen | Sidebar on desktop. On phones, header buttons replace it for Home, Search and Liked. |
+| Accessibility | Labelled buttons for every control, a visible focus ring, and `prefers-reduced-motion` respected. |
 
-## Live demo mode
+## Try it without a backend
 
-The live demo runs as a static site on GitHub Pages with **no Supabase project**. With `NEXT_PUBLIC_DEMO_MODE=true`, [`libs/demo.ts`](spotify-clone/libs/demo.ts) provides an in-browser stand-in for the Supabase client:
-- a signed-in demo user
-- 8 bundled tracks (original, synthesized audio and generated cover art)
-- likes saved in `localStorage`
-
-Uploading is disabled in the demo. Without demo mode, the app uses Supabase exactly as before.
-
-## Run locally with Supabase
-
-1. Create a Supabase project and run [`spotify-clone/supabase/schema.sql`](spotify-clone/supabase/schema.sql) in the SQL editor. It creates the `users`, `songs` and `liked_songs` tables with row-level security, plus the `songs` and `images` storage buckets.
-2. Configure and start:
+Set `NEXT_PUBLIC_DEMO_MODE=true` and the app swaps the Supabase client for an in-browser stand-in ([`libs/demo.ts`](spotify-clone/libs/demo.ts)). It provides a signed-in demo user and 8 bundled tracks (synthesized audio, generated covers), and it keeps likes in `localStorage`. Uploads are off in this mode. The GitHub Pages site is this build as a static export.
 
 ```bash
 cd spotify-clone
-cp .env.example .env.local      # add your project URL and anon key
 npm install
-npm run dev                      # http://localhost:3000
-```
-
-Or run the demo locally without Supabase:
-
-```bash
 NEXT_PUBLIC_DEMO_MODE=true npm run dev
 ```
 
-## Tech stack
+## Connect your own Supabase project
 
-| Area | Technologies |
-|---|---|
-| Framework | Next.js 14 (App Router, server components), React 18, TypeScript |
-| Backend | Supabase: Auth, Postgres with RLS, Storage (`@supabase/auth-helpers-nextjs`) |
-| State | Zustand stores (player, auth modal, upload modal), React context for the user |
-| UI | Tailwind CSS, Radix UI (Dialog, Slider), react-icons, react-hot-toast |
-| Forms & audio | react-hook-form, use-sound (Howler.js) |
+1. In the Supabase SQL editor, run [`supabase/schema.sql`](spotify-clone/supabase/schema.sql). It sets up `users`, `songs` and `liked_songs` with RLS and the `songs` and `images` buckets.
+2. Copy `.env.example` to `.env.local` and set:
+   - `NEXT_PUBLIC_SUPABASE_URL`: your project URL
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: your anon key
+3. `npm run dev` and open http://localhost:3000.
 
-## Project structure
+## How it fits together
 
-```
-spotify-clone/
-  app/(site)/        home: newest songs
-  app/search/        search page (client-side title filter)
-  app/liked/         liked songs playlist
-  actions/           server data loaders (songs, by title, by user, liked)
-  components/        Player, PlayerContent, Sidebar, Library, SongItem, LikeButton, modals, …
-  hooks/             usePlayer, useOnPlay, useUser, useLoadSongUrl, useLoadImage, …
-  providers/         Supabase session, user details, modals, toasts
-  libs/              demo client, server Supabase helper, base-path helper
-  supabase/          database schema
+```mermaid
+flowchart TB
+    subgraph Browser
+      Pages[home / search / liked] --> Zustand[(player + modal stores)]
+      Zustand --> Bar[player bar]
+    end
+    Pages -->|server components| Loaders[actions/getSongs*]
+    Loaders --> DB[(Supabase Postgres, RLS)]
+    Bar -->|public URLs| Files[(Supabase Storage)]
+    DemoClient[demo client, DEMO_MODE] -.replaces Supabase.-> Pages
 ```
 
-## Fixes in this version
+Folders: `app/` routes, `actions/` server loaders, `components/` UI, `hooks/` player and data hooks, `providers/` session, user and modal context, `libs/` demo client and helpers, `supabase/` schema, `e2e/` Playwright tests.
 
-- **Play/pause buttons did nothing** (`onClick={() => {}}`). They're now wired to the player.
-- **Clicking a song on the Search and Liked pages did nothing.** It now plays.
-- **Liked state never showed:** the like button queried a non-existent `Liked_songs` table.
-- **`next build` failed** on lint errors, so the app could not be deployed.
-- **Page refresh loop:** the auth modal refreshed the page on every mount while signed in.
-- Search links were wiped on load (`?title=` reset to empty).
-- Removed stray files from an accidental root-level `npm install`, and added a schema, `.env.example`, the demo mode and a Pages deployment.
+## Quality checks
+
+```bash
+npm run lint && npm run typecheck
+npm run test:e2e     # boots `next dev` in demo mode on :3417
+```
+
+The end-to-end tests cover these flows: playing from the grid and from the sidebar library, liking a track and seeing it on Liked Songs, searching by title, and the mobile header navigation. They also capture the screenshots above at three widths and fail on any console error. GitHub Actions runs lint, the type check, a production build and these tests on every PR. A separate workflow publishes the demo to Pages from `main`.
+
+## Known gaps
+
+- The automated tests run against demo mode only. Real Supabase sign-in and uploads have been checked by hand only, not in CI.
+- There is no shuffle, repeat or custom playlists.
+- Pages can't run Next.js middleware, so the static build leaves out `middleware.ts`, which only refreshes Supabase sessions.
+- Old commits contain a `node_modules` folder. Removing it would mean rewriting history, so it stays.
 
 ## Credits
 
-Built following Code With Antonio's Next.js 13 Spotify-clone tutorial. Demo music and artwork are generated for this project.
+The original codebase follows Code With Antonio's Next.js 13 Spotify-clone tutorial. The demo mode, the Pulse redesign, the accessibility fixes and the tests were added later. The demo tracks and covers were generated for this repo. This project is not affiliated with Spotify.
 
 ## Author
 
