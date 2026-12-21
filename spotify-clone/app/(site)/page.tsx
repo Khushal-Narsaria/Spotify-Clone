@@ -17,7 +17,7 @@ export default async function Home() {
      overflow-y-auto
     ">
       <Header>
-        <div className="mb-2">
+        <div className="mb-2 pulse-home">
           <h1
           className="
            text-white
@@ -25,7 +25,7 @@ export default async function Home() {
            font-semibold
            "
           >
-            Welcome Back
+            Your music
           </h1>
         <div
          className="
@@ -46,16 +46,17 @@ export default async function Home() {
         </div>
         </div>
       </Header>
-      <div className="mt-2 mb-7 px-6">
+      <section className="mt-2 mb-7 px-6 pulse-library">
         <div className="flex justify-between items-center">
-          <h1 className="text-white text-2xl font-semibold">
+          <h2 className="text-white text-2xl font-semibold">
             Newest Songs
-          </h1>
+          </h2>
+          <span className="text-sm text-neutral-300">{songs.length} {songs.length === 1 ? "track" : "tracks"}</span>
         </div>
         <div>
           <PageContent songs={songs} />
         </div>
-      </div>
+      </section>
       </div>
   );
 }
