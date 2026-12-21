@@ -1,19 +1,17 @@
-# Pulse
+# Pulse · Music library and player
+
+[**Open the player ↗**](https://khushal-narsaria.github.io/Spotify-Clone/) · [Try it without a backend](#try-it-without-a-backend) · [Highlights](#highlights) · [Portfolio](https://khushal-narsaria.github.io/)
+
+Choose a track, change the playback position and try the library at phone width. The hosted player includes demo tracks and runs without a Supabase account.
 
 **A full-stack music streaming app: Next.js 14 App Router on the front, Supabase for auth, Postgres and file storage.**
 
 [![CI](https://github.com/Khushal-Narsaria/Spotify-Clone/actions/workflows/ci.yml/badge.svg)](https://github.com/Khushal-Narsaria/Spotify-Clone/actions/workflows/ci.yml)
-[![Live demo](https://img.shields.io/badge/demo-live-f59e0b)](https://khushal-narsaria.github.io/Spotify-Clone/)
 ![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-3ecf8e?logo=supabase&logoColor=white)
 ![Playwright](https://img.shields.io/badge/tested_with-Playwright-2ead33?logo=playwright&logoColor=white)
 
-<!-- live-links -->
-> 🔗 **Live demo:** [khushal-narsaria.github.io/Spotify-Clone](https://khushal-narsaria.github.io/Spotify-Clone/)  
-> 👤 **Portfolio:** [khushal-narsaria.github.io](https://khushal-narsaria.github.io/)  
-<!-- live-links -->
-
-![Pulse at 1280 px with a track playing](docs/screenshots/desktop.png)
+![Pulse desktop music library](docs/screenshots/desktop.png)
 
 <p>
   <img src="docs/screenshots/mobile.png" width="240" alt="Pulse on a 375 px phone">
