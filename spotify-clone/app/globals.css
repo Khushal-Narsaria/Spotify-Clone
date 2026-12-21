@@ -27,3 +27,13 @@ body,
     animation-duration: 0.01ms !important;
   }
 }
+
+:root{--accent:247 187 92;--accent-deep:87 48 31}
+main{min-width:0}
+.pulse-home h1{font-size:clamp(36px,5vw,64px);letter-spacing:-.055em;line-height:1.08;margin:16px 0 26px}
+.pulse-library>div:first-child{gap:8px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid #ffffff24;padding-bottom:14px}
+.pulse-library h2{letter-spacing:-.03em}
+.pulse-library img{border-radius:8px;object-fit:cover;box-shadow:0 8px 14px #0003}
+.pulse-library .grid>*{min-width:0}
+.pulse-library .grid>*:hover{background:#ffffff0f}
+@media(max-width:480px){.pulse-library{padding-inline:16px}.pulse-library .grid{gap:10px}.pulse-library h2{font-size:20px}}
